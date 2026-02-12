@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="KgSB2zr7bMB8J_mf2cmiYbNOSOctsgNXw-sCf3lbIzU" />
+
+    <!-- Meta tags for social media -->
+    <meta name="description"
+          content="UniSurgSAM: A Universal Promptable Model for Reliable Surgical Video Segmentation - Supporting text, visual, and audio prompts">
+    <meta property="og:title" content="UniSurgSAM: A Universal Promptable Model for Reliable Surgical Video Segmentation"/>
+    <meta property="og:description"
+          content="Universal multi-modal surgical video segmentation with text, visual, and audio prompts at 55 FPS"/>
+    <meta property="og:url" content="https://jinlab-imvr.github.io/UniSurgSAM"/>
+    <meta property="og:image" content="static/images/intro.png"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+
+    <meta name="twitter:title" content="UniSurgSAM: Universal Surgical Video Segmentation">
+    <meta name="twitter:description" content="Multi-modal promptable surgical video segmentation with reliable long-term tracking">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="keywords"
+          content="surgical video segmentation, computer-assisted surgery, video object segmentation, SAM2, multi-modal prompting, referring segmentation, medical AI, robotic surgery">
+
+    <title>UniSurgSAM: A Universal Promptable Model for Reliable Surgical Video Segmentation</title>
+    <link rel="icon" type="image/png" href="static/images/logo.jpg">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+    <!-- CSS Libraries -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+    <style>
+        body {
+            font-family: 'Noto Sans', sans-serif;
+        }
+
+        .publication-title {
+            font-family: 'Google Sans', sans-serif;
+        }
+
+        .hero {
+            background: white;
+        }
+
+        .author-block a {
+            color: #3273dc;
+            text-decoration: none;
+        }
+
+        .author-block a:hover {
+            text-decoration: underline;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 2rem auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-caption {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #4a4a4a;
+            font-style: italic;
+        }
+
+        .content-section {
+            padding: 3rem 1.5rem;
+        }
+
+        .method-figure {
+            max-width: 100%;
+            height: auto;
+            margin: 2rem auto;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .button {
+            margin: 0.25rem;
+        }
+
+        .highlight-box {
+            background-color: #f5f5f5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .highlight-box.text-prompt {
+            border-left-color: #48c774;
+        }
+
+        .highlight-box.visual-prompt {
+            border-left-color: #3298dc;
+        }
+
+        .highlight-box.audio-prompt {
+            border-left-color: #ff6b6b;
+        }
+
+        .highlight-box.reliability {
+            border-left-color: #ffdd57;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #4a4a4a;
+            margin-top: 0.5rem;
+        }
+
+        .related-work-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .related-work-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .related-work-card .content {
+            flex-grow: 1;
+        }
+
+        .modality-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .modality-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .modality-box {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            border-radius: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .modality-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .modality-box.text {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        }
+
+        .modality-box.visual {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+
+        .modality-box.audio {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+        }
+
+        .modality-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .modality-box.text .modality-icon {
+            color: #388e3c;
+        }
+
+        .modality-box.visual .modality-icon {
+            color: #1976d2;
+        }
+
+        .modality-box.audio .modality-icon {
+            color: #d32f2f;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #667eea;
+        }
+
+        .challenge-card h5 {
+            color: #363636;
+            margin-bottom: 0.5rem;
+        }
+
+        .solution-arrow {
+            color: #48c774;
+            font-weight: bold;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .results-table th, .results-table td {
+            padding: 0.75rem;
+            text-align: center;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .results-table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .results-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .best-result {
+            font-weight: bold;
+            color: #48c774;
+        }
+
+        .overview-figure {
+            max-width: 100%;
+            margin: 2rem auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-body">
+        <div class="container is-max-desktop">
+            <div class="columns is-centered">
+                <div class="column has-text-centered">
+                    <h1 class="title is-1 publication-title">
+                        UniSurgSAM: A Universal Promptable Model for Reliable Surgical Video Segmentation
+                    </h1>
+                    <p class="subtitle is-4" style="margin-top: 1rem; color: #667eea;">
+                        <i class="fas fa-comment"></i> Text &nbsp;|&nbsp;
+                        <i class="fas fa-mouse-pointer"></i> Visual &nbsp;|&nbsp;
+                        <i class="fas fa-microphone-alt"></i> Audio Prompts
+                    </p>
+
+
+                    <!-- Authors -->
+                    <div class="is-size-5 publication-authors" style="margin-top: 1.5rem;">
+                        <span class="author-block">
+                            <a href="https://scholar.google.com/citations?hl=en&user=ZSmTNXEAAAAJ" target="_blank">Haofeng Liu</a><sup>1</sup>,
+                        </span>
+                        <span class="author-block">
+                            <a href="https://scholar.google.com/citations?user=fTnoBDAAAAAJ&hl=en" target="_blank">Ziyue Wang</a><sup>1</sup>,
+                        </span>
+                        <span class="author-block">
+                            Alex Y. W. Kong<sup>1</sup>,
+                        </span>
+                        <span class="author-block">
+                            <a href="https://scholar.google.com/citations?user=Sq5AJxgAAAAJ&hl=en" target="_blank">Guanyi Qin</a><sup>1</sup>,
+                        </span>
+                        </br>
+                        <span class="author-block">
+                            <a href="https://scholar.google.com/citations?user=ECCd0hwAAAAJ&hl=en" target="_blank">Mingqi Gao</a><sup>2</sup>,
+                        </span>
+                        <span class="author-block">
+                            <a href="https://scholar.google.com/citations?user=Gk0NHA0AAAAJ&hl=en" target="_blank">Chang Han Low</a><sup>1</sup>,
+                        </span>
+                        <span class="author-block">
+                            Lap Yan Lennon Chan<sup>3</sup>,
+                        </span>
+                        <span class="author-block">
+                            <a href="https://yuemingjin.github.io/" target="_blank">Yueming Jin</a><sup>1*</sup>
+                        </span>
+                    </div>
+
+                    <!-- Affiliations -->
+                    <div class="is-size-6 publication-authors" style="margin-top: 1rem;">
+                        <div><span class="author-block"><sup>1</sup>National University of Singapore</span></div>
+                        <div><span class="author-block"><sup>2</sup>University of Sheffield</span></div>
+                        <div><span class="author-block"><sup>3</sup>The Chinese University of Hong Kong</span></div>
+                        <div style="margin-top: 0.5rem;"><span class="author-block"><sup>*</sup>Corresponding author</span></div>
+                    </div>
+
+                    <!-- Links -->
+                    <div class="column has-text-centered" style="margin-top: 1.5rem;">
+                        <div class="publication-links">
+                            <!-- Paper PDF -->
+                            <span class="link-block">
+                                <a href="#" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                                    <span>Paper</span>
+                                </a>
+                            </span>
+
+                            <!-- GitHub -->
+                            <span class="link-block">
+                                <a href="https://github.com/jinlab-imvr/UniSurgSAM" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                                    <span class="icon"><i class="fab fa-github"></i></span>
+                                    <span>Code</span>
+                                </a>
+                            </span>
+
+                            <!-- arXiv -->
+                            <span class="link-block">
+                                <a href="#" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                                    <span>arXiv</span>
+                                </a>
+                            </span>
+
+                            <!-- Dataset -->
+<!--                            <span class="link-block">-->
+<!--                                <a href="#" target="_blank" class="external-link button is-normal is-rounded is-info">-->
+<!--                                    <span class="icon"><i class="fas fa-database"></i></span>-->
+<!--                                    <span>Dataset</span>-->
+<!--                                </a>-->
+<!--                            </span>-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Overview Figure -->
+<section class="section content-section" style="padding-top: 0rem; padding-bottom: 1rem;">
+    <div class="container is-max-desktop">
+        <img src="static/images/intro.png" alt="UniSurgSAM Overview" class="overview-figure" style="max-width: 800px;">
+        <p class="has-text-centered has-text-grey" style="margin-top: 0.5rem; font-size: 0.9rem;">
+            <strong>Motivation.</strong>
+            (A) Existing single-modal PVOS methods suffer from optimization conflict, hallucinations, mask drift, and open-loop fragility.
+            (B) UniSurgSAM achieves universal multi-modal PVOS through: decoupled decoders for stable optimization, presence-aware decoding to suppress hallucinations, boundary-aware tracking to prevent mask drift, and adaptive state transition enabling closed-loop failure recovery.
+        </p>
+    </div>
+</section>
+
+<!-- Multi-Modal Prompting Showcase -->
+<section class="section content-section" style="padding-top: 1rem;">
+    <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Universal Multi-Modal Interaction</h2>
+        <p class="has-text-centered subtitle">
+            Flexible surgical video segmentation through text, visual, and audio prompts at <strong>55 FPS</strong>
+        </p>
+
+        <div class="modality-grid">
+            <div class="modality-box text">
+                <div class="modality-icon"><i class="fas fa-font"></i></div>
+                <h4 class="title is-5">Textual Prompts</h4>
+                <p>"Segment the <em>large needle driver on the left</em>"</p>
+                <p class="has-text-grey" style="font-size: 0.85rem; margin-top: 0.5rem;">Natural language descriptions for precise target specification</p>
+            </div>
+            <div class="modality-box visual">
+                <div class="modality-icon"><i class="fas fa-mouse-pointer"></i></div>
+                <h4 class="title is-5">Visual Prompts</h4>
+                <p>Points, boxes, or masks on the initial frame</p>
+                <p class="has-text-grey" style="font-size: 0.85rem; margin-top: 0.5rem;">Direct spatial specification for high-precision control</p>
+            </div>
+            <div class="modality-box audio">
+                <div class="modality-icon"><i class="fas fa-microphone-alt"></i></div>
+                <h4 class="title is-5">Audio Prompts</h4>
+                <p>Voice commands for hands-free operation</p>
+                <p class="has-text-grey" style="font-size: 0.85rem; margin-top: 0.5rem;">Ideal for sterile surgical environments</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Video Demonstrations -->
+<section class="section content-section" style="background-color: #fafafa;">
+    <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Video Demonstrations</h2>
+        <p class="has-text-centered subtitle">
+            UniSurgSAM achieves state-of-the-art performance with robust long-term tracking across diverse surgical procedures across multi-modal prompts and granularity levels
+        </p>
+
+        <!-- Video 1: Visual PVOS -->
+        <div class="video-container">
+            <video controls muted loop>
+                <source src="static/videos/demo1_visual.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <p class="video-caption">
+            UniSurgSAM supports precise target specification and long-term tracking via visual prompts
+        </p>
+
+        <!-- Video 2: Textual PVOS -->
+        <div class="video-container">
+            <video controls muted loop>
+                <source src="static/videos/demo2_textual_single.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <p class="video-caption">
+            UniSurgSAM performs single object textual segmentation for the long-term surgical video
+        </p>
+
+        <!-- Video 3: Textual PVOS (Multi-Instrument) -->
+        <div class="video-container">
+            <video controls muted loop>
+                <source src="static/videos/demo3_textual_multi.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <p class="video-caption">
+            UniSurgSAM enables multi-instrument textual segmentation for the long-term surgical video
+        </p>
+
+        <!-- Video 4: Textual PVOS - Tissue -->
+        <div class="video-container">
+            <video controls muted loop>
+                <source src="static/videos/demo4_textual_tissue.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <p class="video-caption">
+            UniSurgSAM performs tissue-level textual segmentation with boundary-aware tracking
+        </p>
+
+        <!-- Video 5: Textual PVOS (Multi-Object) -->
+        <div class="video-container">
+            <video controls muted loop>
+                <source src="static/videos/demo5_textual_multi_object.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <p class="video-caption">
+            UniSurgSAM enables multi-object textual segmentation
+        </p>
+
+        <!-- Video 6: Audio PVOS - Instrument -->
+        <div class="video-container">
+            <video controls muted loop>
+                <source src="static/videos/demo6_audio_instrument.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <p class="video-caption">
+            UniSurgSAM supports hands-free instrument segmentation via audio prompts
+        </p>
+
+        <!-- Video 7: Audio PVOS - Tissue -->
+        <div class="video-container">
+            <video controls muted loop>
+                <source src="static/videos/demo7_audio_tissue.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <p class="video-caption">
+            UniSurgSAM enables audio-guided tissue segmentation
+        </p>
+
+        <!-- Video 8: Part-Level Segmentation -->
+        <div class="video-container">
+            <video controls muted loop>
+                <source src="static/videos/demo8_part.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <p class="video-caption">
+            UniSurgSAM supports fine-grained part-level segmentation
+        </p>
+    </div>
+</section>
+
+<!-- Abstract -->
+<section class="section hero is-light content-section">
+    <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+                <h2 class="title is-3">Abstract</h2>
+                <div class="content has-text-justified">
+                    <p>
+                        Surgical video segmentation is fundamental to computer-assisted surgery.
+                        In practice, surgeons need to dynamically specify, refine, or switch targets throughout extended procedures, using heterogeneous cues such as visual selections, textual expressions, or audio instructions.
+                        However, existing Promptable Video Object Segmentation (PVOS) methods are typically restricted to a single prompt modality, and suffer from unreliable initialization prone to hallucinations and fragile tracking that accumulates mask drift without failure recovery.
+                    </p>
+                    <p>
+                        To address these challenges, we present UniSurgSAM, a universal PVOS framework enabling reliable surgical video segmentation through visual, textual, or audio prompts.
+                        Specifically, UniSurgSAM employs a two-stage paradigm with decoupled decoders for target initialization and spatial tracking to avoid optimization conflict.
+                        For initialization, Reliable Presence-Aware Decoding (RPAD) explicitly models target absence to suppress hallucinations. For long-term tracking, Boundary-Aware Long-Term Tracking (BLT) enforces geometric constraints with diversity-driven memory to prevent mask drift. Bridging both stages, Adaptive State Transition (AST) enables closed-loop failure recovery through credible activation and consensus-based fallback.
+                    </p>
+                    <p>
+                        Furthermore, to comprehensively evaluate universal PVOS, we establish a multi-modal and multi-granular benchmark by refining four public surgical datasets with precise instance-level masklets.
+                        Extensive experiments demonstrate that UniSurgSAM achieves state-of-the-art performance at 55 FPS across all modalities and granularities, providing a practical foundation for computer-assisted surgery.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Statistics -->
+<section class="section content-section">
+    <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Key Results</h2>
+        <p class="has-text-centered subtitle">State-of-the-art performance across all prompt modalities</p>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">55</div>
+                <div class="stat-label">FPS (Textual)</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">68</div>
+                <div class="stat-label">FPS (Visual)</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">+5.6</div>
+                <div class="stat-label">J&F on RARP50</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">90.50</div>
+                <div class="stat-label">J&F (Text PVOS)</div>
+            </div>
+        </div>
+
+        <div class="notification is-success is-light" style="margin-top: 2rem;">
+            <p class="has-text-centered">
+                <strong>Highlights:</strong>
+                UniSurgSAM achieves <strong>82.4 J&F</strong> on Uni-EndoVis17 (avg. 300s),
+                <strong>90.5 J&F</strong> on Uni-RARP50 (avg. 325s) for textual PVOS,
+                and <strong>84.5 J&F</strong> on Uni-RARP50 with visual prompts —
+                demonstrating exceptional long-term tracking capabilities.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Challenges and Solutions -->
+<section class="section content-section" style="background-color: #fafafa;">
+    <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Challenges & Solutions</h2>
+        <p class="has-text-centered subtitle" style="margin-bottom: 2rem;">
+            Building a universal PVOS system requires reliable initialization, robust tracking, and coordination between stages
+        </p>
+
+        <div class="challenge-card">
+            <h5 class="title is-5"><i class="fas fa-exclamation-triangle has-text-warning"></i> Challenge 1: Optimization Conflict</h5>
+            <p>
+                <strong>Stage I</strong> requires high-level semantic interpretation to understand <em>what</em> to segment, while <strong>Stage II</strong> requires low-level spatial coherence to track <em>where</em> the target moves. Coupled decoders cause interference between these distinct objectives.
+            </p>
+            <p class="solution-arrow" style="margin-top: 0.75rem;">→ <strong>Solution: Decoupled Decoder Architecture</strong></p>
+            <p class="has-text-grey">
+                Two specialized decoders with independent parameters, optimized separately via two-phase training.
+            </p>
+        </div>
+
+        <div class="challenge-card">
+            <h5 class="title is-5"><i class="fas fa-ghost has-text-danger"></i> Challenge 2: Unreliable Initialization (Stage I)</h5>
+            <p>
+                Linguistic prompts lack explicit spatial constraints. Models hallucinate false positives when targets temporarily exit the field of view.
+            </p>
+            <p class="solution-arrow" style="margin-top: 0.75rem;">→ <strong>Solution: Reliable Presence-Aware Decoding (RPAD)</strong></p>
+            <p class="has-text-grey">
+                Explicit presence modeling with negative sampling (category-level and spatial hard negatives) to suppress hallucinations. Granularity-aware decoding for whole/part/subpart segmentation.
+            </p>
+        </div>
+
+        <div class="challenge-card">
+            <h5 class="title is-5"><i class="fas fa-clock has-text-info"></i> Challenge 3: Long-Term Consistency Degradation (Stage II)</h5>
+            <p>
+                Blood, smoke, and rapid view shifts obscure boundaries, causing mask drift. Standard memory fails to retain critical information over extended durations (300+ seconds).
+            </p>
+            <p class="solution-arrow" style="margin-top: 0.75rem;">→ <strong>Solution: Boundary-Aware Long-Term Tracking (BLT)</strong></p>
+            <p class="has-text-grey">
+                Explicit boundary supervision, geometric memory integration, and diversity-driven memory replacement to prevent drift.
+            </p>
+        </div>
+
+        <div class="challenge-card">
+            <h5 class="title is-5"><i class="fas fa-sync-alt has-text-primary"></i> Challenge 4: Open-Loop Fragility</h5>
+            <p>
+                Cascading stages without coordination creates fragility. No mechanism to validate initialization credibility or detect tracking failures for re-initialization.
+            </p>
+            <p class="solution-arrow" style="margin-top: 0.75rem;">→ <strong>Solution: Adaptive State Transition (AST) — Closing the Loop</strong></p>
+            <p class="has-text-grey">
+                <strong>Entry (Credible Activation):</strong> temporal verification before activating tracking. <strong>Exit (Consensus-based Fallback):</strong> periodic semantic verification to detect drift and trigger re-initialization.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Method Overview -->
+<section class="section content-section">
+    <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Method Overview</h2>
+
+        <img src="static/images/architecture.png" alt="UniSurgSAM Architecture" class="method-figure">
+        <p class="has-text-centered has-text-grey" style="margin-top: 1rem;">
+            <strong>UniSurgSAM Architecture.</strong> The framework employs a two-stage paradigm: Stage I performs multi-modal promptable initialization,
+            while Stage II conducts boundary-aware long-term tracking. AST coordinates initialization-tracking switching through credible activation (Entry)
+            and consensus-based fallback (Exit) mechanisms.
+        </p>
+
+        <div class="content" style="margin-top: 3rem;">
+            <h3 class="title is-4">Key Components</h3>
+
+            <div class="highlight-box" style="background-color: #f5f5f5; border-left: 4px solid #7957d5;">
+                <h4 class="title is-5">
+                    <span class="icon has-text-primary"><i class="fas fa-object-ungroup"></i></span>
+                    Decoupled Decoder Architecture
+                </h4>
+                <p>
+                    Two specialized decoders with independent parameters: a <strong>detector</strong> for target initialization (Stage I) and a <strong>tracker</strong> for spatial propagation (Stage II).
+                    This decoupling resolves optimization conflict, allowing each decoder to focus on its distinct objective without interference.
+                </p>
+            </div>
+
+            <div class="highlight-box text-prompt">
+                <h4 class="title is-5">
+                    <span class="icon has-text-success"><i class="fas fa-language"></i></span>
+                    Stage I: Unified Multi-Modal Promptable Initialization
+                </h4>
+                <p>
+                    A unified initialization module that produces initial masks to activate Stage II tracking. For linguistic prompts,
+                    <strong>Cross-Modal Spatio-Temporal Mamba (CSTMamba)</strong> fuses text features with image features for vision-language interaction.
+                    For visual prompts, direct spatial constraints bypass presence verification for efficient initialization.
+                </p>
+                <p style="margin-top: 0.75rem;">
+                    Incorporates <strong>Reliable Presence-Aware Decoding (RPAD)</strong>: a <strong>Negative Sampling Strategy</strong> during training
+                    creates category-level and spatial hard negatives, enabling the model to accurately detect target absence and suppress hallucinations.
+                    Granularity-aware decoding supports whole, part, and subpart segmentation levels.
+                </p>
+            </div>
+
+            <div class="highlight-box visual-prompt">
+                <h4 class="title is-5">
+                    <span class="icon has-text-info"><i class="fas fa-border-style"></i></span>
+                    Stage II: Boundary-Aware Long-Term Tracking (BLT)
+                </h4>
+                <p>
+                    Dedicated tracker optimized for geometric fidelity and temporal consistency:
+                </p>
+                <ul>
+                    <li><strong>Boundary Decoding:</strong> Explicit boundary supervision for precise edge delineation</li>
+                    <li><strong>Boundary Memory Integration:</strong> Geometric structures encoded into memory for robust retrieval</li>
+                    <li><strong>Diversity-Driven Memory:</strong> Similarity-based replacement maximizes representational diversity</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box audio-prompt">
+                <h4 class="title is-5">
+                    <span class="icon has-text-danger"><i class="fas fa-exchange-alt"></i></span>
+                    Adaptive State Transition (AST)
+                </h4>
+                <p>
+                    Central controller bridging initialization and tracking through two logical gates:
+                </p>
+                <ul>
+                    <li><strong>Entry (Credible Activation):</strong> Temporal verification with sliding window before tracking activation</li>
+                    <li><strong>Exit (Consensus-based Fallback):</strong> Periodic semantic verification to detect tracking drift and trigger re-initialization</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benchmark Datasets -->
+<section class="section content-section" style="background-color: #fafafa;">
+    <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Multi-Modal Benchmarks</h2>
+        <p class="has-text-centered subtitle">Comprehensive datasets with instance-level masklets for PVOS development</p>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Datasets Refined</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">16K+</div>
+                <div class="stat-label">Frames Annotated</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Masklets (Whole)</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">700+</div>
+                <div class="stat-label">Masklets (Part)</div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h4 class="title is-5">Dataset Details</h4>
+            <div class="content">
+                <ul>
+                    <li><strong>Uni-EndoVis17:</strong> Instrument segmentation with long-duration test (avg. 300s)</li>
+                    <li><strong>Uni-EndoVis18:</strong> Instrument and tissue annotations for comprehensive evaluation</li>
+                    <li><strong>Uni-RARP50:</strong> 16,295 frames refined with instance-level masklets, long-duration (avg. 325s)</li>
+                    <li><strong>Uni-SurgAI3.8K:</strong> Tissue segmentation benchmark for diverse anatomical structures</li>
+                </ul>
+                <p style="margin-top: 1rem;">
+                    <strong>Key Contribution:</strong> Multi-modal prompts (visual, textual, audio) and multi-granular annotations (whole-object and part-level),
+                    transforming semantic masks into instance-level spatio-temporal masklets following da Vinci system guidelines.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quantitative Results -->
+<!--<section class="section content-section">-->
+<!--    <div class="container is-max-desktop">-->
+<!--        <h2 class="title is-3 has-text-centered">Quantitative Results</h2>-->
+
+<!--        <h4 class="title is-5" style="margin-top: 2rem;">Textual PVOS Comparison</h4>-->
+<!--        <div class="table-container">-->
+<!--            <table class="results-table">-->
+<!--                <thead>-->
+<!--                    <tr>-->
+<!--                        <th>Method</th>-->
+<!--                        <th>Setting</th>-->
+<!--                        <th>Ref-EndoVis17</th>-->
+<!--                        <th>Ref-EndoVis18-I</th>-->
+<!--                        <th>Ref-RARP50</th>-->
+<!--                        <th>Ref-EndoVis18-T</th>-->
+<!--                        <th>FPS</th>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+<!--                <tbody>-->
+<!--                    <tr>-->
+<!--                        <td>ReferFormer</td>-->
+<!--                        <td>Offline</td>-->
+<!--                        <td>62.41</td>-->
+<!--                        <td>71.09</td>-->
+<!--                        <td>81.71</td>-->
+<!--                        <td>61.84</td>-->
+<!--                        <td>42</td>-->
+<!--                    </tr>-->
+<!--                    <tr>-->
+<!--                        <td>SAMWISE</td>-->
+<!--                        <td>Semi-online</td>-->
+<!--                        <td>60.03</td>-->
+<!--                        <td>70.55</td>-->
+<!--                        <td>82.42</td>-->
+<!--                        <td>64.45</td>-->
+<!--                        <td>12</td>-->
+<!--                    </tr>-->
+<!--                    <tr>-->
+<!--                        <td>RefSAM</td>-->
+<!--                        <td>Online</td>-->
+<!--                        <td>63.56</td>-->
+<!--                        <td>72.86</td>-->
+<!--                        <td>78.31</td>-->
+<!--                        <td>71.90</td>-->
+<!--                        <td>25</td>-->
+<!--                    </tr>-->
+<!--                    <tr>-->
+<!--                        <td>ReSurgSAM2</td>-->
+<!--                        <td>Online</td>-->
+<!--                        <td>77.73</td>-->
+<!--                        <td>80.62</td>-->
+<!--                        <td>84.89</td>-->
+<!--                        <td>75.09</td>-->
+<!--                        <td>61</td>-->
+<!--                    </tr>-->
+<!--                    <tr style="background-color: #e8f5e9;">-->
+<!--                        <td><strong>UniSurgSAM</strong></td>-->
+<!--                        <td>Online</td>-->
+<!--                        <td class="best-result">82.34</td>-->
+<!--                        <td class="best-result">85.13</td>-->
+<!--                        <td class="best-result">90.50</td>-->
+<!--                        <td class="best-result">79.80</td>-->
+<!--                        <td>55</td>-->
+<!--                    </tr>-->
+<!--                </tbody>-->
+<!--            </table>-->
+<!--        </div>-->
+
+<!--        <h4 class="title is-5" style="margin-top: 2rem;">Visual PVOS Comparison (Fine-tuned)</h4>-->
+<!--        <div class="table-container">-->
+<!--            <table class="results-table">-->
+<!--                <thead>-->
+<!--                    <tr>-->
+<!--                        <th>Method</th>-->
+<!--                        <th>EndoVis17</th>-->
+<!--                        <th>EndoVis18-I</th>-->
+<!--                        <th>RARP50</th>-->
+<!--                        <th>EndoVis18-T</th>-->
+<!--                        <th>FPS</th>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+<!--                <tbody>-->
+<!--                    <tr>-->
+<!--                        <td>SAM2</td>-->
+<!--                        <td>75.88</td>-->
+<!--                        <td>76.74</td>-->
+<!--                        <td>80.15</td>-->
+<!--                        <td>74.40</td>-->
+<!--                        <td>69</td>-->
+<!--                    </tr>-->
+<!--                    <tr>-->
+<!--                        <td>DAM4SAM</td>-->
+<!--                        <td>76.14</td>-->
+<!--                        <td>73.04</td>-->
+<!--                        <td>77.42</td>-->
+<!--                        <td>74.47</td>-->
+<!--                        <td>63</td>-->
+<!--                    </tr>-->
+<!--                    <tr>-->
+<!--                        <td>SurgicalSAM2</td>-->
+<!--                        <td>76.32</td>-->
+<!--                        <td>78.96</td>-->
+<!--                        <td>82.64</td>-->
+<!--                        <td>74.47</td>-->
+<!--                        <td>71</td>-->
+<!--                    </tr>-->
+<!--                    <tr style="background-color: #e3f2fd;">-->
+<!--                        <td><strong>UniSurgSAM</strong></td>-->
+<!--                        <td class="best-result">82.63</td>-->
+<!--                        <td class="best-result">83.18</td>-->
+<!--                        <td class="best-result">84.48</td>-->
+<!--                        <td class="best-result">78.28</td>-->
+<!--                        <td>68</td>-->
+<!--                    </tr>-->
+<!--                </tbody>-->
+<!--            </table>-->
+<!--        </div>-->
+
+<!--        <div class="notification is-info is-light" style="margin-top: 2rem;">-->
+<!--            <p class="has-text-centered">-->
+<!--                <strong>Note:</strong> J&F metric reported. UniSurgSAM demonstrates consistent improvements across all datasets and prompt modalities,-->
+<!--                with particularly strong gains on long-duration sequences (Ref-EndoVis17: avg. 300s, Ref-RARP50: avg. 325s).-->
+<!--            </p>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</section>-->
+
+<!--&lt;!&ndash; Qualitative Results &ndash;&gt;-->
+<!--<section class="section content-section" style="background-color: #fafafa;">-->
+<!--    <div class="container is-max-desktop">-->
+<!--        <h2 class="title is-3 has-text-centered">Qualitative Comparison</h2>-->
+
+<!--        <img src="static/images/rvos_comparison.png" alt="Textual PVOS Comparison" class="method-figure">-->
+<!--        <p class="has-text-centered has-text-grey" style="margin-top: 1rem;">-->
+<!--            <strong>Textual PVOS Comparison.</strong> Both SAMWISE and ReSurgSAM2 lack robust presence reasoning, causing hallucinations.-->
+<!--            ReSurgSAM2 suffers from irreversible tracking drift. UniSurgSAM maintains precise contours through presence-aware reasoning,-->
+<!--            adaptive fallback, and boundary-aware memory.-->
+<!--        </p>-->
+
+<!--        <img src="static/images/vos_comparison.png" alt="Visual PVOS Comparison" class="method-figure" style="margin-top: 3rem;">-->
+<!--        <p class="has-text-centered has-text-grey" style="margin-top: 1rem;">-->
+<!--            <strong>Visual PVOS Comparison on EndoVis17.</strong> UniSurgSAM maintains robust tracking through occlusions and large camera movements-->
+<!--            by leveraging boundary-aware memory for geometric precision and diversity-driven memory across varying viewpoints.-->
+<!--        </p>-->
+<!--    </div>-->
+<!--</section>-->
+
+<!--&lt;!&ndash; Ablation Study &ndash;&gt;-->
+<!--<section class="section content-section">-->
+<!--    <div class="container is-max-desktop">-->
+<!--        <h2 class="title is-3 has-text-centered">Ablation Study</h2>-->
+
+<!--        <div class="columns" style="margin-top: 2rem;">-->
+<!--            <div class="column is-half">-->
+<!--                <div class="box">-->
+<!--                    <h4 class="title is-5 has-text-centered">Component Contribution</h4>-->
+<!--                    <div class="content">-->
+<!--                        <ul style="font-size: 0.95rem;">-->
+<!--                            <li><strong>Unified Training:</strong> +4.23 J&F on Ref-EndoVis17</li>-->
+<!--                            <li><strong>RPRD:</strong> +6.21 J&F (instruments), +3.36 J&F (EndoVis18-I)</li>-->
+<!--                            <li><strong>BLT + AST:</strong> +7.57 J&F combined improvement</li>-->
+<!--                            <li><strong>Decoupled Decoder:</strong> +2.18 J&F over coupled design</li>-->
+<!--                        </ul>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            <div class="column is-half">-->
+<!--                <div class="box">-->
+<!--                    <h4 class="title is-5 has-text-centered">Presence Reasoning Analysis</h4>-->
+<!--                    <div class="content">-->
+<!--                        <ul style="font-size: 0.95rem;">-->
+<!--                            <li><strong>Ref-EndoVis17:</strong> FPR ↓ 45.58 → 17.96</li>-->
+<!--                            <li><strong>Precision:</strong> 86.48 → 94.01</li>-->
+<!--                            <li><strong>Ref-EndoVis18-I:</strong> FPR ↓ 19.15 → 3.06</li>-->
+<!--                            <li><strong>Ref-EndoVis18-T:</strong> FPR ↓ 23.31 → 5.08</li>-->
+<!--                        </ul>-->
+<!--                        <p class="has-text-grey" style="font-size: 0.85rem; margin-top: 0.5rem;">-->
+<!--                            Dramatic reduction in false positives validates hallucination suppression.-->
+<!--                        </p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</section>-->
+
+<!-- Related Work -->
+<section class="section content-section" style="background-color: #fafafa;">
+    <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Related Work</h2>
+        <p class="has-text-centered subtitle" style="margin-bottom: 2.5rem;">
+            Explore our other works on surgical video segmentation with SAM2
+        </p>
+
+        <div class="columns is-multiline">
+            <!-- Surgical SAM 2 -->
+            <div class="column is-half">
+                <div class="box related-work-card">
+                    <div class="content">
+                        <h4 class="title is-5">
+                            <a href="https://github.com/jinlab-imvr/Surgical-SAM-2" target="_blank" style="color: #3273dc;">
+                                <span class="icon-text">
+                                    <span class="icon"><i class="fas fa-bolt"></i></span>
+                                    <span>Surgical SAM 2: Real-time Segment Anything in Surgical Video by Efficient Frame Pruning</span>
+                                </span>
+                            </a>
+                        </h4>
+                        <p class="subtitle is-6 has-text-grey" style="margin-top: 0.5rem;">
+                            <span class="tag is-link is-light">NeurIPS 2024 Workshop AIM-FM</span>
+                        </p>
+                        <p class="subtitle is-7 has-text-grey-light" style="margin-top: 0.3rem; margin-bottom: 0;">
+                            Haofeng Liu, Erli Zhang, Junde Wu, Mingxuan Hong, Yueming Jin
+                        </p>
+                        <p style="margin-top: 1rem; font-size: 0.95rem;">
+                            An innovative model that integrates SAM2 with an efficient frame pruning mechanism for real-time surgical
+                            video segmentation. Dramatically reduces memory usage and computational cost while achieving superior performance.
+                        </p>
+
+                        <!-- Architecture Image -->
+                        <div style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
+                            <img src="static/images/surgicalsam2.jpg"
+                                 alt="Surgical SAM 2 Architecture"
+                                 style="width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <p style="text-align: center; font-size: 0.85rem; color: #7a7a7a; margin-top: 0.5rem; font-style: italic;">
+                                Surgical SAM 2 framework with efficient frame pruning
+                            </p>
+                        </div>
+
+                        <div style="margin-top: 1.5rem;">
+                            <p class="has-text-weight-semibold" style="font-size: 0.9rem; margin-bottom: 0.5rem;">Key Features:</p>
+                            <ul style="margin-left: 1.2rem; font-size: 0.9rem;">
+                                <li>Achieves <strong>3× FPS (86 FPS)</strong> for real-time segmentation</li>
+                                <li>Dramatically reduces memory usage and computational cost</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="margin-top: auto; padding-top: 1rem;">
+                        <a href="https://arxiv.org/abs/2408.07931" target="_blank" class="button is-small is-dark is-outlined">
+                            <span class="icon"><i class="ai ai-arxiv"></i></span>
+                            <span>arXiv</span>
+                        </a>
+                        <a href="https://github.com/jinlab-imvr/Surgical-SAM-2" target="_blank" class="button is-small is-link is-outlined">
+                            <span class="icon"><i class="fab fa-github"></i></span>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAM2S -->
+            <div class="column is-half">
+                <div class="box related-work-card">
+                    <div class="content">
+                        <h4 class="title is-5">
+                            <a href="https://jinlab-imvr.github.io/SAM2S/" target="_blank" style="color: #3273dc;">
+                                <span class="icon-text">
+                                    <span class="icon"><i class="fas fa-database"></i></span>
+                                    <span>SAM2S: Segment Anything in Surgical Videos via Semantic Long-term Tracking</span>
+                                </span>
+                            </a>
+                        </h4>
+                        <p class="subtitle is-6 has-text-grey" style="margin-top: 0.5rem;">
+                            <span class="tag is-success is-light">arXiv 2025</span>
+                        </p>
+                        <p class="subtitle is-7 has-text-grey-light" style="margin-top: 0.3rem; margin-bottom: 0;">
+                            Haofeng Liu, Ziyue Wang, Sudhanshu Mishra, Mingqi Gao, et al.
+                        </p>
+                        <p style="margin-top: 1rem; font-size: 0.95rem;">
+                            A foundation model enhancing SAM2 for surgical iVOS through DiveMem, Temporal Semantic Learning,
+                            and Ambiguity-Resilient Learning. Introduces SA-SV, the largest surgical iVOS benchmark.
+                        </p>
+
+                        <!-- Architecture Image -->
+                        <div style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
+                            <img src="static/images/sam2s_intro.png"
+                                 alt="SAM2S Architecture"
+                                 style="width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <p style="text-align: center; font-size: 0.85rem; color: #7a7a7a; margin-top: 0.5rem; font-style: italic;">
+                                SAM2S framework with DiveMem and semantic learning
+                            </p>
+                        </div>
+
+                        <div style="margin-top: 1.5rem;">
+                            <p class="has-text-weight-semibold" style="font-size: 0.9rem; margin-bottom: 0.5rem;">Key Features:</p>
+                            <ul style="margin-left: 1.2rem; font-size: 0.9rem;">
+                                <li><strong>SA-SV Benchmark:</strong> 61K frames, 1.6K masklets, 8 procedures</li>
+                                <li>Real-time operation at <strong>68 FPS</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="margin-top: auto; padding-top: 1rem;">
+                        <a href="https://www.arxiv.org/abs/2511.16618" target="_blank" class="button is-small is-dark is-outlined">
+                            <span class="icon"><i class="ai ai-arxiv"></i></span>
+                            <span>arXiv</span>
+                        </a>
+                        <a href="https://jinlab-imvr.github.io/SAM2S/" target="_blank" class="button is-small is-link is-outlined">
+                            <span class="icon"><i class="fas fa-globe"></i></span>
+                            <span>Project Page</span>
+                        </a>
+                        <a href="https://github.com/jinlab-imvr/SAM2S" target="_blank" class="button is-small is-link is-outlined">
+                            <span class="icon"><i class="fab fa-github"></i></span>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ReSurgSAM2 -->
+            <div class="column is-full">
+                <div class="box related-work-card">
+                    <div class="columns is-vcentered">
+                        <div class="column is-7">
+                            <div class="content">
+                                <h4 class="title is-5">
+                                    <a href="https://heverlaw.github.io/ReSurgSAM2/" target="_blank" style="color: #3273dc;">
+                                        <span class="icon-text">
+                                            <span class="icon"><i class="fas fa-comments"></i></span>
+                                            <span>ReSurgSAM2: Referring Segment Anything in Surgical Video via Credible Long-term Tracking</span>
+                                        </span>
+                                    </a>
+                                </h4>
+                                <p class="subtitle is-6 has-text-grey" style="margin-top: 0.5rem;">
+                                    <span class="tag is-success is-light">MICCAI 2025 (Early Accept)</span>
+                                </p>
+                                <p class="subtitle is-7 has-text-grey-light" style="margin-top: 0.3rem; margin-bottom: 0;">
+                                    Haofeng Liu, Mingqi Gao, Xuxiao Luo, Ziyue Wang, Guanyi Qin, Junde Wu, Yueming Jin
+                                </p>
+                                <p style="margin-top: 1rem; font-size: 0.95rem;">
+                                    A two-stage surgical referring segmentation framework that leverages SAM2 with text-referred target detection
+                                    using Cross-modal Spatial-Temporal Mamba (CSTMamba) for precise detection and credible long-term tracking.
+                                    <strong>UniSurgSAM builds upon and extends this work</strong> with multi-modal support and enhanced reliability.
+                                </p>
+                            </div>
+                            <div style="margin-top: auto; padding-top: 1rem;">
+                                <a href="https://www.arxiv.org/abs/2505.08581" target="_blank" class="button is-small is-dark is-outlined">
+                                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                                    <span>arXiv</span>
+                                </a>
+                                <a href="https://heverlaw.github.io/ReSurgSAM2/" target="_blank" class="button is-small is-link is-outlined">
+                                    <span class="icon"><i class="fas fa-globe"></i></span>
+                                    <span>Project Page</span>
+                                </a>
+                                <a href="https://github.com/jinlab-imvr/ReSurgSAM2" target="_blank" class="button is-small is-link is-outlined">
+                                    <span class="icon"><i class="fab fa-github"></i></span>
+                                    <span>GitHub</span>
+                                </a>
+                                <a href="https://youtu.be/z4Ez4TXVQL4" target="_blank" class="button is-small is-danger is-outlined">
+                                    <span class="icon"><i class="fab fa-youtube"></i></span>
+                                    <span>Video</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="column is-5">
+                            <img src="static/images/resurgsam2.png"
+                                 alt="ReSurgSAM2 Architecture"
+                                 style="width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            <p style="text-align: center; font-size: 0.85rem; color: #7a7a7a; margin-top: 0.5rem; font-style: italic;">
+                                ReSurgSAM2 framework with CSTMamba
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notification is-info is-light" style="margin-top: 2rem;">
+            <p class="has-text-centered" style="font-size: 0.95rem;">
+                <strong>SAM2 Series for Surgical Applications:</strong> Our research group has developed a comprehensive suite
+                of approaches to adapt SAM2 for surgical video understanding.
+                <strong>Surgical SAM 2</strong> achieves real-time performance through efficient frame pruning,
+                <strong>SAM2S</strong> provides generalizable visual PVOS with semantic long-term tracking,
+                <strong>ReSurgSAM2</strong> introduces text-guided referring segmentation, and
+                <strong>UniSurgSAM</strong> (this work) unifies all modalities with enhanced reliability and consistency.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- BibTeX Citation -->
+<section class="section content-section">
+    <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Citation</h2>
+        <div class="box">
+            <pre style="background-color: #f5f5f5; padding: 1rem; border-radius: 4px; overflow-x: auto;">
+<code>@article{liu2026unisurgsam,
+  title={UniSurgSAM: A Universal Promptable Model for Reliable Surgical Video Segmentation},
+  author={Liu, Haofeng and Wang, Ziyue and Kong, Alex Y. W. and Qin, Guanyi and
+          Gao, Mingqi and Low, Chang Han and Chan, Lap Yan Lennon and Jin, Yueming},
+  year={2026}
+}
+</code>
+            </pre>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="columns is-centered">
+            <div class="column is-8">
+                <div class="content has-text-centered">
+                    <p>
+                        This page was built using the
+                        <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>
+                        which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+                        <br>
+                        This website is licensed under a
+                        <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">
+                            Creative Commons Attribution-ShareAlike 4.0 International License
+                        </a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
