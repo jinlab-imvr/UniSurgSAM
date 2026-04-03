@@ -7,23 +7,23 @@
 
     <!-- Meta tags for social media -->
     <meta name="description"
-          content="UniSurgSAM: A Universal Promptable Model for Reliable Surgical Video Segmentation - Supporting text, visual, and audio prompts">
-    <meta property="og:title" content="UniSurgSAM: A Universal Promptable Model for Reliable Surgical Video Segmentation"/>
+          content="UniSurgSAM: A Unified Promptable Model for Reliable Surgical Video Segmentation - Supporting text, visual, and audio prompts">
+    <meta property="og:title" content="UniSurgSAM: A Unified Promptable Model for Reliable Surgical Video Segmentation"/>
     <meta property="og:description"
-          content="Universal multi-modal surgical video segmentation with text, visual, and audio prompts at 55 FPS"/>
+          content="Unified multi-modal surgical video segmentation with text, visual, and audio prompts in real time"/>
     <meta property="og:url" content="https://jinlab-imvr.github.io/UniSurgSAM"/>
     <meta property="og:image" content="static/images/intro.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
 
-    <meta name="twitter:title" content="UniSurgSAM: Universal Surgical Video Segmentation">
+    <meta name="twitter:title" content="UniSurgSAM: Unified Surgical Video Segmentation">
     <meta name="twitter:description" content="Multi-modal promptable surgical video segmentation with reliable long-term tracking">
     <meta name="twitter:card" content="summary_large_image">
 
     <meta name="keywords"
           content="surgical video segmentation, computer-assisted surgery, video object segmentation, SAM2, multi-modal prompting, referring segmentation, medical AI, robotic surgery">
 
-    <title>UniSurgSAM: A Universal Promptable Model for Reliable Surgical Video Segmentation</title>
+    <title>UniSurgSAM: A Unified Promptable Model for Reliable Surgical Video Segmentation</title>
     <link rel="icon" type="image/png" href="static/images/logo.jpg">
 
     <!-- Fonts -->
@@ -274,6 +274,22 @@
             margin: 2rem auto;
             display: block;
         }
+
+        .demo-title {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #363636;
+            margin-top: 0.5rem;
+            margin-bottom: 0;
+        }
+
+        .demo-divider {
+            border: none;
+            border-top: 1px solid #dbdbdb;
+            margin: 2.5rem auto;
+            width: 80%;
+        }
     </style>
 </head>
 <body>
@@ -285,7 +301,7 @@
             <div class="columns is-centered">
                 <div class="column has-text-centered">
                     <h1 class="title is-1 publication-title">
-                        UniSurgSAM: A Universal Promptable Model for Reliable Surgical Video Segmentation
+                        UniSurgSAM: A Unified Promptable Model for Reliable Surgical Video Segmentation
                     </h1>
                     <p class="subtitle is-4" style="margin-top: 1rem; color: #667eea;">
                         <i class="fas fa-comment"></i> Text &nbsp;|&nbsp;
@@ -300,7 +316,7 @@
                             <a href="https://scholar.google.com/citations?hl=en&user=ZSmTNXEAAAAJ" target="_blank">Haofeng Liu</a><sup>1</sup>,
                         </span>
                         <span class="author-block">
-                            <a href="https://scholar.google.com/citations?user=fTnoBDAAAAAJ&hl=en" target="_blank">Ziyue Wang</a><sup>1</sup>,
+                            <a href="https://scholar.google.com/citations?user=fTnoBDAAAAAJ&hl=en" target="_blank">Ziyue Wang</a><sup>2</sup>,
                         </span>
                         <span class="author-block">
                             Alex Y. W. Kong<sup>1</sup>,
@@ -308,26 +324,30 @@
                         <span class="author-block">
                             <a href="https://scholar.google.com/citations?user=Sq5AJxgAAAAJ&hl=en" target="_blank">Guanyi Qin</a><sup>1</sup>,
                         </span>
-                        </br>
                         <span class="author-block">
-                            <a href="https://scholar.google.com/citations?user=ECCd0hwAAAAJ&hl=en" target="_blank">Mingqi Gao</a><sup>2</sup>,
+                            <a href="https://scholar.google.com/citations?user=SdJX4nAAAAAJ&hl=en&oi=ao" target="_blank">Yunqiu Xu</a><sup>1</sup>,
                         </span>
+                        </br>
                         <span class="author-block">
                             <a href="https://scholar.google.com/citations?user=Gk0NHA0AAAAJ&hl=en" target="_blank">Chang Han Low</a><sup>1</sup>,
                         </span>
                         <span class="author-block">
-                            Lap Yan Lennon Chan<sup>3</sup>,
+                            <a href="https://scholar.google.com/citations?user=ECCd0hwAAAAJ&hl=en" target="_blank">Mingqi Gao</a><sup>3</sup>,
                         </span>
                         <span class="author-block">
-                            <a href="https://yuemingjin.github.io/" target="_blank">Yueming Jin</a><sup>1*</sup>
+                            Lap Yan Lennon Chan<sup>4</sup>,
+                        </span>
+                        <span class="author-block">
+                            <a href="https://yuemingjin.github.io/" target="_blank">Yueming Jin</a><sup>1,2*</sup>
                         </span>
                     </div>
 
                     <!-- Affiliations -->
                     <div class="is-size-6 publication-authors" style="margin-top: 1rem;">
-                        <div><span class="author-block"><sup>1</sup>National University of Singapore</span></div>
-                        <div><span class="author-block"><sup>2</sup>University of Sheffield</span></div>
-                        <div><span class="author-block"><sup>3</sup>The Chinese University of Hong Kong</span></div>
+                        <div><span class="author-block"><sup>1</sup>Department of Biomedical Engineering, National University of Singapore</span></div>
+                        <div><span class="author-block"><sup>2</sup>Department of Electrical and Computer Engineering, National University of Singapore</span></div>
+                        <div><span class="author-block"><sup>3</sup>School of Computer Science, The University of Sheffield</span></div>
+                        <div><span class="author-block"><sup>4</sup>Department of Computer Science and Engineering, The Chinese University of Hong Kong</span></div>
                         <div style="margin-top: 0.5rem;"><span class="author-block"><sup>*</sup>Corresponding author</span></div>
                     </div>
 
@@ -379,8 +399,8 @@
         <img src="static/images/intro.png" alt="UniSurgSAM Overview" class="overview-figure" style="max-width: 800px;">
         <p class="has-text-centered has-text-grey" style="margin-top: 0.5rem; font-size: 0.9rem;">
             <strong>Motivation.</strong>
-            (A) Existing single-modal PVOS methods suffer from optimization conflict, hallucinations, mask drift, and open-loop fragility.
-            (B) UniSurgSAM achieves universal multi-modal PVOS through: decoupled decoders for stable optimization, presence-aware decoding to suppress hallucinations, boundary-aware tracking to prevent mask drift, and adaptive state transition enabling closed-loop failure recovery.
+            (A) Existing single-modal PVOS methods rely on a coupled decoder that causes optimization interference, with fragile open-loop pipelines prone to hallucinations and mask drift.
+            (B) UniSurgSAM achieves unified PVOS through the decoupled two-stage framework for stable optimization, presence-aware decoding to suppress hallucinations, boundary-aware tracking to prevent mask drift, and adaptive state transition for closed-loop failure recovery.
         </p>
     </div>
 </section>
@@ -388,9 +408,9 @@
 <!-- Multi-Modal Prompting Showcase -->
 <section class="section content-section" style="padding-top: 1rem;">
     <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Universal Multi-Modal Interaction</h2>
+        <h2 class="title is-3 has-text-centered">Unified Multi-Modal Interaction</h2>
         <p class="has-text-centered subtitle">
-            Flexible surgical video segmentation through text, visual, and audio prompts at <strong>55 FPS</strong>
+            Flexible surgical video segmentation through text, visual, and audio prompts in real time
         </p>
 
         <div class="modality-grid">
@@ -421,96 +441,94 @@
     <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered">Video Demonstrations</h2>
         <p class="has-text-centered subtitle">
-            UniSurgSAM achieves state-of-the-art performance with robust long-term tracking across diverse surgical procedures across multi-modal prompts and granularity levels
+            UniSurgSAM achieves state-of-the-art performance with robust long-term tracking across diverse surgical procedures, multi-modal prompts, and granularity levels
         </p>
 
         <!-- Video 1: Visual PVOS -->
+        <h4 class="demo-title">1. Visual Promptable Segmentation</h4>
         <div class="video-container">
             <video controls muted loop>
                 <source src="static/videos/demo1_visual.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
-        <p class="video-caption">
-            UniSurgSAM supports precise target specification and long-term tracking via visual prompts
-        </p>
+
+        <hr class="demo-divider">
 
         <!-- Video 2: Textual PVOS -->
+        <h4 class="demo-title">2. Textual Promptable Segmentation — Single Instrument</h4>
         <div class="video-container">
             <video controls muted loop>
                 <source src="static/videos/demo2_textual_single.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
-        <p class="video-caption">
-            UniSurgSAM performs single object textual segmentation for the long-term surgical video
-        </p>
+
+        <hr class="demo-divider">
 
         <!-- Video 3: Textual PVOS (Multi-Instrument) -->
+        <h4 class="demo-title">3. Textual Promptable Segmentation — Multi-Instrument</h4>
         <div class="video-container">
             <video controls muted loop>
                 <source src="static/videos/demo3_textual_multi.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
-        <p class="video-caption">
-            UniSurgSAM enables multi-instrument textual segmentation for the long-term surgical video
-        </p>
+
+        <hr class="demo-divider">
 
         <!-- Video 4: Textual PVOS - Tissue -->
+        <h4 class="demo-title">4. Textual Promptable Segmentation — Tissue</h4>
         <div class="video-container">
             <video controls muted loop>
                 <source src="static/videos/demo4_textual_tissue.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
-        <p class="video-caption">
-            UniSurgSAM performs tissue-level textual segmentation with boundary-aware tracking
-        </p>
+
+        <hr class="demo-divider">
 
         <!-- Video 5: Textual PVOS (Multi-Object) -->
+        <h4 class="demo-title">5. Textual Promptable Segmentation — Multi-Object</h4>
         <div class="video-container">
             <video controls muted loop>
                 <source src="static/videos/demo5_textual_multi_object.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
-        <p class="video-caption">
-            UniSurgSAM enables multi-object textual segmentation
-        </p>
+
+        <hr class="demo-divider">
 
         <!-- Video 6: Audio PVOS - Instrument -->
+        <h4 class="demo-title">6. Audio Promptable Segmentation — Instrument</h4>
         <div class="video-container">
             <video controls muted loop>
                 <source src="static/videos/demo6_audio_instrument.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
-        <p class="video-caption">
-            UniSurgSAM supports hands-free instrument segmentation via audio prompts
-        </p>
+
+        <hr class="demo-divider">
 
         <!-- Video 7: Audio PVOS - Tissue -->
+        <h4 class="demo-title">7. Audio Promptable Segmentation — Tissue</h4>
         <div class="video-container">
             <video controls muted loop>
                 <source src="static/videos/demo7_audio_tissue.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
-        <p class="video-caption">
-            UniSurgSAM enables audio-guided tissue segmentation
-        </p>
+
+        <hr class="demo-divider">
 
         <!-- Video 8: Part-Level Segmentation -->
+        <h4 class="demo-title">8. Part-Level Segmentation</h4>
         <div class="video-container">
             <video controls muted loop>
                 <source src="static/videos/demo8_part.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         </div>
-        <p class="video-caption">
-            UniSurgSAM supports fine-grained part-level segmentation
-        </p>
     </div>
 </section>
 
@@ -523,17 +541,18 @@
                 <div class="content has-text-justified">
                     <p>
                         Surgical video segmentation is fundamental to computer-assisted surgery.
-                        In practice, surgeons need to dynamically specify, refine, or switch targets throughout extended procedures, using heterogeneous cues such as visual selections, textual expressions, or audio instructions.
-                        However, existing Promptable Video Object Segmentation (PVOS) methods are typically restricted to a single prompt modality, and suffer from unreliable initialization prone to hallucinations and fragile tracking that accumulates mask drift without failure recovery.
+                        In practice, surgeons need to dynamically specify targets throughout extended procedures, using heterogeneous cues such as visual selections, textual expressions, or audio instructions.
+                        However, existing Promptable Video Object Segmentation (PVOS) methods are typically restricted to a single prompt modality and rely on coupled frameworks that cause optimization interference between target initialization and tracking.
+                        Moreover, these methods produce hallucinated predictions when the target is absent and suffer from accumulated mask drift without failure recovery.
                     </p>
                     <p>
-                        To address these challenges, we present UniSurgSAM, a universal PVOS framework enabling reliable surgical video segmentation through visual, textual, or audio prompts.
-                        Specifically, UniSurgSAM employs a two-stage paradigm with decoupled decoders for target initialization and spatial tracking to avoid optimization conflict.
-                        For initialization, Reliable Presence-Aware Decoding (RPAD) explicitly models target absence to suppress hallucinations. For long-term tracking, Boundary-Aware Long-Term Tracking (BLT) enforces geometric constraints with diversity-driven memory to prevent mask drift. Bridging both stages, Adaptive State Transition (AST) enables closed-loop failure recovery through credible activation and consensus-based fallback.
+                        To address these challenges, we present UniSurgSAM, a unified PVOS model enabling reliable surgical video segmentation through visual, textual, or audio prompts.
+                        Specifically, UniSurgSAM employs a decoupled two-stage framework that independently optimizes initialization and tracking to resolve the optimization interference.
+                        Within this framework, we introduce three key designs for reliability: presence-aware decoding that models target absence to suppress hallucinations; boundary-aware long-term tracking that prevents mask drift over extended sequences; and adaptive state transition that closes the loop between stages for failure recovery.
                     </p>
                     <p>
-                        Furthermore, to comprehensively evaluate universal PVOS, we establish a multi-modal and multi-granular benchmark by refining four public surgical datasets with precise instance-level masklets.
-                        Extensive experiments demonstrate that UniSurgSAM achieves state-of-the-art performance at 55 FPS across all modalities and granularities, providing a practical foundation for computer-assisted surgery.
+                        Furthermore, we establish a multi-modal and multi-granular benchmark from four public surgical datasets with precise instance-level masklets.
+                        Extensive experiments demonstrate that UniSurgSAM achieves state-of-the-art performance in real time across all prompt modalities and granularities, providing a practical foundation for computer-assisted surgery.
                     </p>
                 </div>
             </div>
@@ -558,10 +577,10 @@
             </div>
             <div class="stat-box">
                 <div class="stat-number">+5.6</div>
-                <div class="stat-label">J&F on RARP50</div>
+                <div class="stat-label">J&F on Uni-RARP50</div>
             </div>
             <div class="stat-box">
-                <div class="stat-number">90.50</div>
+                <div class="stat-number">90.5</div>
                 <div class="stat-label">J&F (Text PVOS)</div>
             </div>
         </div>
@@ -583,51 +602,39 @@
     <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered">Challenges & Solutions</h2>
         <p class="has-text-centered subtitle" style="margin-bottom: 2rem;">
-            Building a universal PVOS system requires reliable initialization, robust tracking, and coordination between stages
+            Building a unified PVOS system requires reliable initialization, robust tracking, and coordination between stages
         </p>
 
         <div class="challenge-card">
-            <h5 class="title is-5"><i class="fas fa-exclamation-triangle has-text-warning"></i> Challenge 1: Optimization Conflict</h5>
+            <h5 class="title is-5"><i class="fas fa-exclamation-triangle has-text-warning"></i> Challenge 1: Optimization Interference</h5>
             <p>
-                <strong>Stage I</strong> requires high-level semantic interpretation to understand <em>what</em> to segment, while <strong>Stage II</strong> requires low-level spatial coherence to track <em>where</em> the target moves. Coupled decoders cause interference between these distinct objectives.
+                Initialization requires semantic interpretation of <em>what</em> to segment, while tracking requires spatial coherence of <em>where</em> it moves — existing coupled decoders compromise both.
             </p>
-            <p class="solution-arrow" style="margin-top: 0.75rem;">→ <strong>Solution: Decoupled Decoder Architecture</strong></p>
-            <p class="has-text-grey">
-                Two specialized decoders with independent parameters, optimized separately via two-phase training.
-            </p>
+            <p class="solution-arrow" style="margin-top: 0.75rem;">→ <strong>Solution: Decoupled Two-Stage Framework</strong> — independently optimized detector and tracker.</p>
         </div>
 
         <div class="challenge-card">
             <h5 class="title is-5"><i class="fas fa-ghost has-text-danger"></i> Challenge 2: Unreliable Initialization (Stage I)</h5>
             <p>
-                Linguistic prompts lack explicit spatial constraints. Models hallucinate false positives when targets temporarily exit the field of view.
+                Linguistic prompts lack spatial confirmation, causing hallucinated masks when the target is temporarily absent from view.
             </p>
-            <p class="solution-arrow" style="margin-top: 0.75rem;">→ <strong>Solution: Reliable Presence-Aware Decoding (RPAD)</strong></p>
-            <p class="has-text-grey">
-                Explicit presence modeling with negative sampling (category-level and spatial hard negatives) to suppress hallucinations. Granularity-aware decoding for whole/part/subpart segmentation.
-            </p>
+            <p class="solution-arrow" style="margin-top: 0.75rem;">→ <strong>Solution: Reliable Presence-Aware Decoding (RPAD)</strong> — explicit presence modeling with negative sampling to suppress hallucinations.</p>
         </div>
 
         <div class="challenge-card">
-            <h5 class="title is-5"><i class="fas fa-clock has-text-info"></i> Challenge 3: Long-Term Consistency Degradation (Stage II)</h5>
+            <h5 class="title is-5"><i class="fas fa-clock has-text-info"></i> Challenge 3: Long-Term Mask Drift (Stage II)</h5>
             <p>
-                Blood, smoke, and rapid view shifts obscure boundaries, causing mask drift. Standard memory fails to retain critical information over extended durations (300+ seconds).
+                Blood, smoke, and rapid view shifts obscure boundaries, causing gradual mask drift over extended procedures (300+ seconds).
             </p>
-            <p class="solution-arrow" style="margin-top: 0.75rem;">→ <strong>Solution: Boundary-Aware Long-Term Tracking (BLT)</strong></p>
-            <p class="has-text-grey">
-                Explicit boundary supervision, geometric memory integration, and diversity-driven memory replacement to prevent drift.
-            </p>
+            <p class="solution-arrow" style="margin-top: 0.75rem;">→ <strong>Solution: Boundary-Aware Long-Term Tracking (BLT)</strong> — boundary supervision, geometric memory, and diversity-driven memory replacement.</p>
         </div>
 
         <div class="challenge-card">
             <h5 class="title is-5"><i class="fas fa-sync-alt has-text-primary"></i> Challenge 4: Open-Loop Fragility</h5>
             <p>
-                Cascading stages without coordination creates fragility. No mechanism to validate initialization credibility or detect tracking failures for re-initialization.
+                Without coordination between stages, initialization errors and tracking drift propagate irreversibly.
             </p>
-            <p class="solution-arrow" style="margin-top: 0.75rem;">→ <strong>Solution: Adaptive State Transition (AST) — Closing the Loop</strong></p>
-            <p class="has-text-grey">
-                <strong>Entry (Credible Activation):</strong> temporal verification before activating tracking. <strong>Exit (Consensus-based Fallback):</strong> periodic semantic verification to detect drift and trigger re-initialization.
-            </p>
+            <p class="solution-arrow" style="margin-top: 0.75rem;">→ <strong>Solution: Adaptive State Transition (AST)</strong> — credible activation before tracking, consensus-based fallback for drift recovery.</p>
         </div>
     </div>
 </section>
@@ -639,9 +646,10 @@
 
         <img src="static/images/architecture.png" alt="UniSurgSAM Architecture" class="method-figure">
         <p class="has-text-centered has-text-grey" style="margin-top: 1rem;">
-            <strong>UniSurgSAM Architecture.</strong> The framework employs a two-stage paradigm: Stage I performs multi-modal promptable initialization,
-            while Stage II conducts boundary-aware long-term tracking. AST coordinates initialization-tracking switching through credible activation (Entry)
-            and consensus-based fallback (Exit) mechanisms.
+            <strong>Overview of UniSurgSAM.</strong> The model adopts a decoupled two-stage framework that independently supports visual, textual, or audio prompts:
+            Stage I performs promptable initialization from the given prompt,
+            while Stage II conducts boundary-aware long-term tracking. For linguistic prompts, AST acts as a central controller that routes data to the detector or tracker via a selector, coordinating bidirectional switching through credible activation (Entry)
+            and consensus-based fallback (Exit).
         </p>
 
         <div class="content" style="margin-top: 3rem;">
@@ -650,28 +658,21 @@
             <div class="highlight-box" style="background-color: #f5f5f5; border-left: 4px solid #7957d5;">
                 <h4 class="title is-5">
                     <span class="icon has-text-primary"><i class="fas fa-object-ungroup"></i></span>
-                    Decoupled Decoder Architecture
+                    Decoupled Two-Stage Framework
                 </h4>
                 <p>
-                    Two specialized decoders with independent parameters: a <strong>detector</strong> for target initialization (Stage I) and a <strong>tracker</strong> for spatial propagation (Stage II).
-                    This decoupling resolves optimization conflict, allowing each decoder to focus on its distinct objective without interference.
+                    A multi-modal <strong>detector</strong> for initialization and a <strong>tracker</strong> for long-term tracking share an image encoder but use independently optimized decoders, resolving the optimization interference of existing coupled designs.
                 </p>
             </div>
 
             <div class="highlight-box text-prompt">
                 <h4 class="title is-5">
                     <span class="icon has-text-success"><i class="fas fa-language"></i></span>
-                    Stage I: Unified Multi-Modal Promptable Initialization
+                    Stage I: Unified Promptable Initialization
                 </h4>
                 <p>
-                    A unified initialization module that produces initial masks to activate Stage II tracking. For linguistic prompts,
-                    <strong>Cross-Modal Spatio-Temporal Mamba (CSTMamba)</strong> fuses text features with image features for vision-language interaction.
-                    For visual prompts, direct spatial constraints bypass presence verification for efficient initialization.
-                </p>
-                <p style="margin-top: 0.75rem;">
-                    Incorporates <strong>Reliable Presence-Aware Decoding (RPAD)</strong>: a <strong>Negative Sampling Strategy</strong> during training
-                    creates category-level and spatial hard negatives, enabling the model to accurately detect target absence and suppress hallucinations.
-                    Granularity-aware decoding supports whole, part, and subpart segmentation levels.
+                    For linguistic prompts, <strong>CSTMamba</strong> fuses text and image features for vision-language interaction; for visual prompts, spatial constraints directly activate tracking.
+                    <strong>Reliable Presence-Aware Decoding (RPAD)</strong> with negative sampling suppresses hallucinations when the target is absent, and granularity-aware decoding supports whole/part/subpart segmentation.
                 </p>
             </div>
 
@@ -681,13 +682,8 @@
                     Stage II: Boundary-Aware Long-Term Tracking (BLT)
                 </h4>
                 <p>
-                    Dedicated tracker optimized for geometric fidelity and temporal consistency:
+                    Explicit boundary supervision and boundary-aware memory integration prevent mask drift under surgical occlusions. Diversity-driven long-term memory retains informative frames across viewpoints and deformations for robust extended tracking.
                 </p>
-                <ul>
-                    <li><strong>Boundary Decoding:</strong> Explicit boundary supervision for precise edge delineation</li>
-                    <li><strong>Boundary Memory Integration:</strong> Geometric structures encoded into memory for robust retrieval</li>
-                    <li><strong>Diversity-Driven Memory:</strong> Similarity-based replacement maximizes representational diversity</li>
-                </ul>
             </div>
 
             <div class="highlight-box audio-prompt">
@@ -696,12 +692,8 @@
                     Adaptive State Transition (AST)
                 </h4>
                 <p>
-                    Central controller bridging initialization and tracking through two logical gates:
+                    Closes the loop between stages: <strong>credible activation</strong> verifies initialization temporally before activating tracking, and <strong>consensus-based fallback</strong> periodically validates tracking via semantic cues to detect drift and trigger re-initialization.
                 </p>
-                <ul>
-                    <li><strong>Entry (Credible Activation):</strong> Temporal verification with sliding window before tracking activation</li>
-                    <li><strong>Exit (Consensus-based Fallback):</strong> Periodic semantic verification to detect tracking drift and trigger re-initialization</li>
-                </ul>
             </div>
         </div>
     </div>
@@ -711,7 +703,7 @@
 <section class="section content-section" style="background-color: #fafafa;">
     <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered">Multi-Modal Benchmarks</h2>
-        <p class="has-text-centered subtitle">Comprehensive datasets with instance-level masklets for PVOS development</p>
+        <p class="has-text-centered subtitle">Comprehensive datasets with instance-level masklets for PVOS evaluation</p>
 
         <div class="stats-grid">
             <div class="stat-box">
@@ -719,15 +711,15 @@
                 <div class="stat-label">Datasets Refined</div>
             </div>
             <div class="stat-box">
-                <div class="stat-number">16K+</div>
+                <div class="stat-number">27K+</div>
                 <div class="stat-label">Frames Annotated</div>
             </div>
             <div class="stat-box">
-                <div class="stat-number">500+</div>
+                <div class="stat-number">610+</div>
                 <div class="stat-label">Masklets (Whole)</div>
             </div>
             <div class="stat-box">
-                <div class="stat-number">700+</div>
+                <div class="stat-number">789+</div>
                 <div class="stat-label">Masklets (Part)</div>
             </div>
         </div>
@@ -737,13 +729,14 @@
             <div class="content">
                 <ul>
                     <li><strong>Uni-EndoVis17:</strong> Instrument segmentation with long-duration test (avg. 300s)</li>
-                    <li><strong>Uni-EndoVis18:</strong> Instrument and tissue annotations for comprehensive evaluation</li>
-                    <li><strong>Uni-RARP50:</strong> 16,295 frames refined with instance-level masklets, long-duration (avg. 325s)</li>
+                    <li><strong>Uni-EndoVis18:</strong> Instrument (-I) and tissue (-T) annotations for comprehensive evaluation</li>
+                    <li><strong>Uni-RARP50:</strong> 16,295 frames refined with instance-level masklets, long-duration test (avg. 325s)</li>
                     <li><strong>Uni-SurgAI3.8K:</strong> Tissue segmentation benchmark for diverse anatomical structures</li>
                 </ul>
                 <p style="margin-top: 1rem;">
                     <strong>Key Contribution:</strong> Multi-modal prompts (visual, textual, audio) and multi-granular annotations (whole-object and part-level),
                     transforming semantic masks into instance-level spatio-temporal masklets following da Vinci system guidelines.
+                    Instrument-related datasets are extended with fine-grained part-level masklets (e.g., "wrist of bipolar forceps"), enabling precise component tracking beyond whole-instrument segmentation.
                 </p>
             </div>
         </div>
@@ -1137,9 +1130,9 @@
         <div class="box">
             <pre style="background-color: #f5f5f5; padding: 1rem; border-radius: 4px; overflow-x: auto;">
 <code>@article{liu2026unisurgsam,
-  title={UniSurgSAM: A Universal Promptable Model for Reliable Surgical Video Segmentation},
-  author={Liu, Haofeng and Wang, Ziyue and Kong, Alex Y. W. and Qin, Guanyi and
-          Gao, Mingqi and Low, Chang Han and Chan, Lap Yan Lennon and Jin, Yueming},
+  title={UniSurgSAM: A Unified Promptable Model for Reliable Surgical Video Segmentation},
+  author={Liu, Haofeng and Wang, Ziyue and Kong, Alex Y. W. and Qin, Guanyi and Xu, Yunqiu and
+          Low, Chang Han and Gao, Mingqi and Chan, Lap Yan Lennon and Jin, Yueming},
   year={2026}
 }
 </code>
